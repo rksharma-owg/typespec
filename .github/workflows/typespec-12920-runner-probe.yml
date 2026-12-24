@@ -1,0 +1,26 @@
+name: TypeSpec 12920 runner probe
+on:
+  push:
+    branches: [codex/typespec-12920-runner-probe-95681af9]
+permissions:
+  contents: read
+jobs:
+  ubuntu-runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 95681af93008112f6a35262ef17558cbcdce7859
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify runner and source
+        env:
+          EXPECTED_SOURCE: 95681af93008112f6a35262ef17558cbcdce7859
+          EXPECTED_BASE: c9f0cdd60b44f51487ac5ae354eca525edc8c528
+        shell: bash
+        run: |
+          printf 'Runner: %s %s\n' "$RUNNER_OS" "$RUNNER_ARCH"
+          git log -1 --format='%H%n%P'
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          test "$(git rev-parse HEAD^)" = "$EXPECTED_BASE"
