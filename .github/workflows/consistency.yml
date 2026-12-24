@@ -1,6 +1,8 @@
 name: TypeSpec 12920 fork preflight
 on:
-  workflow_dispatch: {}
+  push:
+    branches:
+      - codex/typespec-12920-preflight-95681af9
 permissions:
   contents: read
 env:
